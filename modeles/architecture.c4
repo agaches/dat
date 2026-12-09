@@ -1,0 +1,79 @@
+// Modèle unique des trois niveaux : tous les schémas structurels en sortent.
+// Remplacer chaque élément a_remplacer par ce que disent les sources, sans rien inventer.
+// Supprimer ce qui ne concerne pas le projet, garder le nom des vues (marqueurs des pages).
+
+specification {
+  // niveau entreprise
+  element domaine
+  element capacite
+  element application
+  element objetDonnee
+
+  // niveau solution
+  // Style par élément : base de données en cylindre ambre (style { shape cylinder color amber }),
+  // stockage en vert (shape storage), élément extérieur en gris (color gray), serveur par défaut.
+  element acteur
+  element systeme
+  element conteneur
+  element composant
+
+  // niveau socle
+  deploymentNode environnement
+  deploymentNode zone
+  deploymentNode noeud
+}
+
+model {
+  // entreprise : un domaine contient des capacités, une application les porte
+  a_remplacer_domaine = domaine 'a_remplacer' {
+    a_remplacer_capacite = capacite 'a_remplacer'
+  }
+  a_remplacer_application = application 'a_remplacer'
+  a_remplacer_objet = objetDonnee 'a_remplacer'
+
+  // solution : acteurs, système, conteneurs, composants
+  a_remplacer_acteur = acteur 'a_remplacer'
+  a_remplacer_systeme = systeme 'a_remplacer' {
+    a_remplacer_conteneur = conteneur 'a_remplacer' {
+      a_remplacer_composant = composant 'a_remplacer'
+    }
+  }
+
+  a_remplacer_application -> a_remplacer_domaine.a_remplacer_capacite 'porte'
+  a_remplacer_application -> a_remplacer_objet 'alimente'
+  a_remplacer_acteur -> a_remplacer_systeme.a_remplacer_conteneur 'utilise'
+}
+
+deployment {
+  // socle : environnement > zone > noeud, puis instanceOf <conteneur>
+  environnement a_remplacer_environnement 'a_remplacer' {
+    zone a_remplacer_zone 'a_remplacer' {
+      noeud a_remplacer_noeud 'a_remplacer' {
+        instanceOf a_remplacer_systeme.a_remplacer_conteneur
+      }
+    }
+  }
+}
+
+views {
+  view entreprise_capacites {
+    include a_remplacer_domaine, a_remplacer_domaine.*, a_remplacer_application
+  }
+
+  // lineage : applications et objets de données reliés dans le sens de circulation
+  view entreprise_lineage {
+    include a_remplacer_application, a_remplacer_objet
+  }
+
+  view solution_contexte {
+    include a_remplacer_acteur, a_remplacer_systeme
+  }
+
+  view solution_conteneurs of a_remplacer_systeme {
+    include *
+  }
+
+  deployment view socle_deploiement {
+    include *, a_remplacer_environnement.**
+  }
+}
